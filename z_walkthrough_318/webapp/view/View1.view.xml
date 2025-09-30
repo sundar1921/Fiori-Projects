@@ -1,0 +1,47 @@
+<mvc:View controllerName="nttdata.zwalkthrough318.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+     <Shell id="Shell1">
+      <Page id="page" title="{i18n>title}">
+        <content>
+            <Panel id="Panel1"
+                   headerText="{i18n>helloPanelTitle}"
+                   class="sapUiResponsiveMargin"
+                   width="auto">
+                <content>
+
+                    <Button id="helloDialogButton"
+                            icon="sap-icon://world"
+                            text="{i18n>openDialogButtonText}"
+                            press=".onOpenDialog"
+                            class="sapUiSmallMarginEnd">       
+                    </Button>
+                
+                    <Button id="b1"                       
+                            text="{i18n>showHelloButtonText}" 
+                            press=".onShowHello"
+                            class="sapUiSmallMarginEnd">
+                    </Button>
+
+                    <Input id="ip1"
+                           value="{/recipient/name}"
+                           description="Hello {/recipient/name}"
+                           valueLiveUpdate="true"
+                           width="60%">
+                    </Input>
+
+                    <FormattedText id="FText1"
+                          htmlText="Hello {/recipient/name}"
+                          class="sapUiSmallMargin sapThemeHighlight-asColor myCustomText">
+                    </FormattedText>
+                    
+                    <mvc:XMLView id="xmlview"
+                                 viewName="nttdata.zwalkthrough318.view.InvoiceList">
+                    </mvc:XMLView>
+                </content>
+            </Panel>
+        </content>
+      </Page>
+    </Shell>
+</mvc:View>

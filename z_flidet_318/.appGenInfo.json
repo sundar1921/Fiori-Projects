@@ -1,0 +1,29 @@
+{
+  "generationParameters": {
+    "generationDate": "Thu Aug 14 2025 07:19:21 GMT+0000 (Coordinated Universal Time)",
+    "generatorPlatform": "SAP Business Application Studio",
+    "serviceType": "SAP System (ABAP On-Premise)",
+    "metadataFilename": "",
+    "serviceUrl": "https://s24.dest/sap/opu/odata/sap/Z_FLIGHT_DETAILS_318_CDS",
+    "appName": "z_flidet_318",
+    "appTitle": "Flight Details",
+    "appDescription": "An SAP Fiori application.",
+    "appNamespace": "nttdata",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.120.14",
+    "enableCodeAssist": false,
+    "enableEslint": false,
+    "enableTypeScript": false,
+    "showMockDataInfo": true,
+    "generatorVersion": "1.18.4",
+    "template": "List Report Page V2",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [
+      {
+        "type": "Main Entity",
+        "value": "z_flight_details_318"
+      }
+    ],
+    "launchText": "To launch the generated application, run the following from the generated application root folder:\n\n```\n    npm start\n```"
+  }
+}
