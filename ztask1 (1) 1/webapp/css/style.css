@@ -1,0 +1,59 @@
+.centerToolbar {
+  justify-content: center;
+}
+.tableSpacing {
+  margin-top: 0.5rem;
+}
+.customcolor .sapMListTblRow:nth-child(odd) {
+  background-color: #d6f5ff;
+}
+
+.customcolor .sapMListTblRow:nth-child(even) {
+  background-color: #d9fdd3;
+}
+.greenText {
+  color: green;
+}
+
+.redText {
+  color: red;
+}
+/* Hide the default asterisk after */
+/* .requiredBefore .sapMLabelRequired::after,
+.requiredBefore.sapMLabel.sapMLabelRequired::after {
+  content: "" !important;
+  display: none !important;
+}
+  */
+/* Add asterisk before */
+/* .requiredBefore .sapMLabelRequired::before,
+.requiredBefore.sapMLabel.sapMLabelRequired::before {
+  content: "* ";
+  color: rgb(151, 29, 29);
+} */
+ 
+/* Alternative: target the bdi element */
+/* .requiredBefore bdi::after {
+  content: "" !important;
+  display: none !important;
+} */
+ 
+.requiredBefore bdi::before {
+  content: "* ";
+  color: rgb(172, 55, 55);
+}
+
+.myButton {
+  color: black;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.myButton:active {
+  color: brown
+}
+.scrollContainer {
+    overflow-x: hidden !important;
+}
+

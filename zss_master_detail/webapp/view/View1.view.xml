@@ -1,0 +1,95 @@
+<mvc:View xmlns:table="sap.ui.table" controllerName="nttdata.zssmasterdetail.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form">
+
+    <Page id="page">
+        <customHeader>
+            <OverflowToolbar id="oft1">
+                <content>
+                    <ToolbarSpacer id="tbs1"></ToolbarSpacer>
+                        <Title id="title1" text="Order Summary Master Detail"></Title>
+                    <ToolbarSpacer id="tbs2"></ToolbarSpacer>
+                </content>
+            </OverflowToolbar>
+        </customHeader>
+
+    <content>
+        <SplitContainer id="SplitCont" initialMaster="master" initialDetail="orderDetail">
+
+            <masterPages>
+            
+                <Page id="master" title="Order Master">
+                    <List id="OrderList" items="{/Orders}" itemPress="onListPress">
+                        <items>
+                            <StandardListItem id="sli1" title="{OrderID}" type="Navigation"></StandardListItem>
+                        </items>
+                    </List>
+                </Page>
+
+            </masterPages>
+
+
+            <detailPages>
+                <Page id="orderDetail" title="Order Details">
+                    <Table id="orderTable" items="{/Order_Details}">
+
+                        <columns>
+                        <Column id="c1">
+                        <Text id="ct1" text="OrderID"></Text>
+                        </Column>
+                        <Column id="c2">
+                        <Text id="ct2" text="ProductID"></Text>
+                        </Column>
+                        <Column id="c3">
+                        <Text id="ct3" text="UnitPrice"></Text>
+                        </Column>
+                        <Column id="c4">
+                        <Text id="ct4" text="Quantity"></Text>
+                        </Column>
+                        <Column id="c5">
+                        <Text id="ct5" text="Discount"></Text>
+                        </Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem id="cli1" type="Navigation" press="onPressOrderdetail">
+                                <cells>
+                                    <Text id="ct6" text="{OrderID}"></Text>
+                                    <Text id="ct7" text="{ProductID}"></Text>
+                                    <Text id="ct8" text="{UnitPrice}"></Text>
+                                    <Text id="ct9" text="{Quantity}"></Text>
+                                    <Text id="ct10" text="{Discount}"></Text>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+
+                    </Table>
+                </Page>
+
+                <Page showNavButton="true" navButtonPress="onProductBack" id="productDetail" title="Product">
+                    <f:SimpleForm id="SimpleForm" editable="false" labelSpanL="3" labelSpanXL="3" labelSpanM="3"
+                                  labelSpanS="12" columnsXL="1" columnsL="1" columnsM="1" emptySpanL="4" 
+                                  emptySpanM="4" emptySpanXL="4" emptySpanS="0" layout="ResponsiveGridLayout">
+
+                        <f:content>
+                            <Label id="l1" text="Product Name"></Label>
+                            <Text id="t1" text="{/ProductName}"></Text>
+                            <Label id="l2" text="Supplier ID"></Label>
+                            <Text id="t2" text="{/SupplierID}"></Text>
+                            <Label id="l3" text="Quantity Per Unit"></Label>
+                            <Text id="t3" text="{/QuantityPerUnit}"></Text>
+                            <Label id="l4" text="Unit Price"></Label>
+                            <Text id="t4" text="{/UnitPrice}"></Text>
+                            <Label id="l5" text="Units On Order"></Label>
+                            <Text id="t5" text="{/UnitsOnOrder}"></Text>
+                        </f:content>
+
+                    </f:SimpleForm>
+                </Page>
+
+            </detailPages>
+        </SplitContainer>
+    </content>
+    </Page>
+</mvc:View>

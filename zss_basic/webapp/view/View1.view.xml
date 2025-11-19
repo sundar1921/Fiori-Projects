@@ -1,0 +1,6 @@
+<mvc:View controllerName="nttdata.zssbasic.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page id="page" title="Events Practice"></Page>
+</mvc:View>

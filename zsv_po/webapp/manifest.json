@@ -1,0 +1,167 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "zsvpo",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.19.1",
+      "toolsId": "b5ea5651-eabf-4eef-a9f3-58e61fd20596"
+    },
+    "dataSources": {
+      "annotation": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation.xml",
+        "settings": {
+          "localUri": "annotations/annotation.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/z_sv_po_overdue_combined_sbin/srvd/sap/z_sv_po_overdue_combined/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "annotation"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.120.35",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zsvpo.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "ZI_PO_OVERDUE_ITEMList",
+          "target": "ZI_PO_OVERDUE_ITEMList"
+        },
+        {
+          "pattern": "ZI_PO_OVERDUE_ITEM({key}):?query:",
+          "name": "ZI_PO_OVERDUE_ITEMObjectPage",
+          "target": "ZI_PO_OVERDUE_ITEMObjectPage"
+        }
+      ],
+      "targets": {
+        "ZI_PO_OVERDUE_ITEMList": {
+          "type": "Component",
+          "id": "ZI_PO_OVERDUE_ITEMList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/ZI_PO_OVERDUE_ITEM",
+              "variantManagement": "Page",
+              "navigation": {
+                "ZI_PO_OVERDUE_ITEM": {
+                  "detail": {
+                    "route": "ZI_PO_OVERDUE_ITEMObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                }
+              },
+              "views": {
+                "paths": [
+                  {
+                    "key": "tab1",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#zsv_item",
+                    "entitySet": "ZI_PO_OVERDUE_ITEM_tab2"
+                  },
+                  {
+                    "key": "tab0",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#zsv_main",
+                    "entitySet": "ZI_PO_OVERDUE_ITEM"
+                  }
+                ],
+                "showCounts": false
+              },
+              "initialLoad": "Enabled"
+            }
+          }
+        },
+        "ZI_PO_OVERDUE_ITEMObjectPage": {
+          "type": "Component",
+          "id": "ZI_PO_OVERDUE_ITEMObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/ZI_PO_OVERDUE_ITEM"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  }
+}

@@ -1,0 +1,37 @@
+<mvc:View controllerName="zsscon.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="Employee Details">
+        <content>
+            <Table id="employeeTable" inset="false" items="{/Employees}" mode="SingleSelectLeft">
+                <headerToolbar>
+                    <Toolbar id="Tb">
+                        <Title id="ti1" text="Employee List" level="H2"></Title>
+                        <ToolbarSpacer id="tbs1"></ToolbarSpacer>
+                        <Button id="b1" text="Add" icon="sap-icon://add" press=".onAdd" type="Emphasized"></Button>
+                        <Button id="b2" text="Edit" icon="sap-icon://edit" press=".onEdit" type="Attention"></Button>
+                        <Button id="b3" text="Delete" icon="sap-icon://delete" press=".onDelete" type="Negative"></Button>
+                    </Toolbar>
+                </headerToolbar>
+
+                <columns>
+                    <Column id="c1"><Text id="t1" text="ID"></Text></Column>
+                    <Column id="c2"><Text id="t2" text="Name"></Text></Column>
+                    <Column id="c3"><Text id="t3" text="Role"></Text></Column>
+                    <Column id="c4"><Text id="t4" text="Salary"></Text></Column>
+                    <Column id="c5"><Text id="t5" text="Location"></Text></Column>
+                </columns>
+
+                <ColumnListItem id="cli">
+                    <cells>
+                        <Text id="t6" text="{Id}"></Text>
+                        <Text id="t7" text="{Name}"></Text>
+                        <Text id="t8" text="{Role}"></Text>
+                        <Text id="t9" text="{Salary}"></Text>
+                        <Text id="t10" text="{Location}"></Text>
+                    </cells>
+                </ColumnListItem>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

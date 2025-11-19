@@ -1,0 +1,160 @@
+<mvc:View xmlns:layout="sap.ui.layout" controllerName="ztask1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page title="{i18n>title}" enableScrolling="true">
+      
+      <Panel
+        expandable="true"
+        expanded="true"
+        class="sapUiResponsiveMargin">
+        <headerToolbar>
+          <Toolbar class="centerToolbar">
+            <Title text="Registration for NPL" />
+          </Toolbar>
+        </headerToolbar>
+      
+      
+        <f:SimpleForm id="simplefrom"
+          maxContainerCols="2"
+          layout="ResponsiveGridLayout"
+          editable="true"
+          labelSpanM="3"
+          labelSpanL="3"
+          labelSpanS="12"
+          adjustLabelSpan="false"
+          emptySpanL="0"
+          emptySpanM="0"
+          columnsL="2"
+          columnsM="2">
+          <f:content>
+            <core:Title text="Personal Details"/>
+            <Label text="ID" design="Bold" class="requiredBefore"/> 
+            <Input id="i1" placeholder="Enter your Id" type="Number">
+              <layoutData>
+               <layout:GridData span="L6"></layout:GridData>
+              </layoutData>
+            </Input>
+            
+            <Label text="Name" design="Bold" class="requiredBefore"/>
+            <Input id="i2"  placeholder="Enter your Name">
+             <layoutData>
+               <layout:GridData span="L6"></layout:GridData>
+              </layoutData>
+            </Input>
+
+            <Label text="Location" design="Bold" class="requiredBefore"/>
+            <Input id="i3" placeholder="Enter your Location">
+             <layoutData>
+               <layout:GridData span="L6"></layout:GridData>
+              </layoutData>
+            </Input>
+            <core:Title text="Sports preferences"/>
+            <Label text="Score" design="Bold" class="requiredBefore"/>
+            <Input id="i4" placeholder="Enter your Score" type="Number">
+             <layoutData>
+               <layout:GridData span="L6"></layout:GridData>
+              </layoutData>
+            </Input>
+
+            <Label text="Select Sports" design="Bold" class="requiredBefore"/>
+            <CheckBox id="c1" text="Box cricket">
+             <layoutData>
+              <layout:GridData span="L2 M2 S12"/>
+             </layoutData>
+            </CheckBox>
+            <CheckBox id="c2" text="Volley Ball">
+             <layoutData>
+              <layout:GridData span="L2 M2 S12"/>
+             </layoutData>
+            </CheckBox>
+            <CheckBox id="c3" text="Badminton">
+             <layoutData>
+              <layout:GridData span="L2 M2 S12"/>
+             </layoutData>
+            </CheckBox>
+            <CheckBox id="c4" text="Carrom">
+             <layoutData>
+              <layout:GridData span="L2 M2 S12"/>
+             </layoutData>
+            </CheckBox>
+            
+
+            <Label text="Select Team" design="Bold" class="requiredBefore"/>
+            <RadioButton id="rb1" text="Professional Panthers">
+             <layoutData>
+              <layout:GridData span="L3 M3 S12"/>
+             </layoutData>
+            </RadioButton>
+            <RadioButton id="rb2" text="Stratergy Strikers"> 
+             <layoutData>
+              <layout:GridData span="L3 M3 S12"/>
+             </layoutData>
+            </RadioButton>
+            <RadioButton id="rb3" text="Industry Vikings">
+             <layoutData>
+              <layout:GridData span="L3 M3 S12"/>
+             </layoutData>
+            </RadioButton>
+          </f:content>
+        </f:SimpleForm>
+      
+
+        <HBox justifyContent="Center" alignItems="Center">
+          <Button text="SUBMIT" press=".onSubmit" class="sapUiSmallMargin" icon="sap-icon://save" type="Success"/>
+          <Button text="RESET" press=".onReset" class="sapUiSmallMargin myButton" icon="sap-icon://reset" type="Reject"/>
+          <Button text="Sys Details" press=".onSysDetails" icon="sap-icon://sys-monitor" class="sapUiSmallMargin" type="Attention"></Button>
+        </HBox>
+      </Panel>
+
+      <HBox justifyContent="Center" alignItems="Center">
+        <Button id="b1" text="All Teams" press="onShowAllTeams" icon="sap-icon://collaborate" class="sapUiSmallMargin" type="Neutral"/>
+        <Button id="b2" text="Professional Panthers" press=".onShowTeamA" icon="sap-icon://show" class="sapUiSmallMargin" type="Neutral"/>
+        <Button id="b3" text="Stratergy Strikers" press=".onShowTeamB" icon="sap-icon://show" class="sapUiSmallMargin" type="Neutral"/>
+        <Button id="b4" text="Industry Vikings" press=".onShowTeamC" icon="sap-icon://show" class="sapUiSmallMargin" type="Neutral"/>
+      </HBox>
+
+       
+        <ScrollContainer vertical="true" horizontal="false" class="scrollContainer"  height="329px">
+          <Table id="table1" items="{oModel>/teams}" class="tableSpacing customcolor" 
+                width="100%" growing="true" growingScrollToLoad="true" growingThreshold="7"  
+                 updateFinished=".onScoreColor">
+            <columns>
+              <Column width="6rem" hAlign="Center"><Text text="ID"/></Column>
+              <Column width="8rem" hAlign="Center"><Text text="Name"/></Column>
+              <Column width="8rem" hAlign="Center"><Text text="Location"/></Column>
+              <Column width="8rem" hAlign="Center"><Text text="Score"></Text></Column>
+              <Column hAlign="Center"><Text text="Sports"/></Column>
+              <Column hAlign="Center"><Text text="Team"/></Column>
+              <Column hAlign="Center"><Text text="Actions"/></Column>
+            </columns>
+            <items>
+              <ColumnListItem>
+                <cells>
+                  <Text text="{oModel>ID}"/>
+                  <Text text="{oModel>Name}"/>
+                  <Text text="{oModel>Location}"/>
+                  <Text text="{oModel>Score}"/>
+                  <Text text="{oModel>Sports}"/>
+                  <Text text="{oModel>Team}"/>
+                  <FlexBox direction="Row" justifyContent="Center" alignItems="Center" >
+                    <Button text="Edit" press=".onEdit" class="sapUiTinyMargin" icon="sap-icon://edit"/>
+                    <Button text="Delete" press=".onDelete" class="sapUiTinyMargin" icon="sap-icon://delete"/>
+                    <Button text="NextView" press=".onNextView" class="sapUiTinyMargin" icon="sap-icon://open-command-field"/>
+                  </FlexBox>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </ScrollContainer>
+      <footer>
+        <Toolbar>
+          <ToolbarSpacer/>
+          <Text text="@ 2025 NPL Registration Portal"/>
+          <ToolbarSpacer/>
+        </Toolbar>
+      </footer>
+    </Page>
+</mvc:View>

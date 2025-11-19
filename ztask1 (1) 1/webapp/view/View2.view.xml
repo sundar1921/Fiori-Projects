@@ -1,0 +1,89 @@
+<mvc:View 
+ controllerName="ztask1.controller.View2"
+ xmlns:l="sap.ui.layout"
+ xmlns:viz="sap.viz.ui5.controls"
+ xmlns:viz.data="sap.viz.ui5.data"
+ xmlns:vizFeeding="sap.viz.ui5.controls.common.feeds"
+ xmlns:feeds="sap.viz.ui5.controls.common.feeds"
+ xmlns:f="sap.ui.layout.form" 
+ xmlns:mvc="sap.ui.core.mvc" 
+ xmlns="sap.m"
+ >
+ <Page title="{i18n>title}" showNavButton="true" navButtonPress="onPreviousView">
+
+ <VBox justifyContent="Center" alignItems="Center" class="sapUiSmallMargin">
+  <f:SimpleForm id="simpleForm"
+   width="800px"
+   layout="ResponsiveGridLayout"
+   editable="true"
+   singleContainerFullSize="false"
+   adjustLabelSpan="false"   
+   labelSpanM="5"
+   labelSpanS="5"
+   labelSpanXL="5"
+   
+   columnsL="1"
+   columnsM="1">   
+   <f:content>
+    <Label text="ID" textAlign="End"/>
+    <Text text="{oModel>/selectedRow/ID}"/>
+
+    <Label text="Name" textAlign="End"/>
+    <Text text="{oModel>/selectedRow/Name}"/>
+
+    <Label text="Location" textAlign="End"/> 
+    <Text text="{oModel>/selectedRow/Location}"/>
+
+    <Label text="Sports" textAlign="End"/>
+    <Text text="{oModel>/selectedRow/Sports}"/>
+
+    <Label text="Team" textAlign="End"/>
+    <Text text="{oModel>/selectedRow/Team}"/>
+    </f:content>
+  </f:SimpleForm> 
+ </VBox>
+
+
+ <HBox width="100%" justifyContent="SpaceAround" alignItems="Center" class="sapUiSmallMargin">
+  <viz:VizFrame id="idVizFrame" width="700px" height="400px" vizType="column">
+   <viz:dataset>
+    <viz.data:FlattenedDataset data="{oModel>/teams}">
+     <viz.data:dimensions>
+      <viz.data:DimensionDefinition name="Name" value="{oModel>Name}">
+      </viz.data:DimensionDefinition>
+     </viz.data:dimensions>
+     <viz.data:measures>
+      <viz.data:MeasureDefinition name="Score" value="{oModel>Score}">
+      </viz.data:MeasureDefinition>
+     </viz.data:measures>
+    </viz.data:FlattenedDataset>
+   </viz:dataset>
+
+   <viz:feeds>
+    <vizFeeding:FeedItem uid="categoryAxis" type="Dimension" values="Name"></vizFeeding:FeedItem>
+    <vizFeeding:FeedItem uid="valueAxis" type="Measure" values="Score"></vizFeeding:FeedItem>
+   </viz:feeds>
+   
+  </viz:VizFrame>
+
+  <viz:VizFrame id="idVizFrame1" vizType="pie" width="700px" height="400px">
+   <viz:dataset>
+    <viz.data:FlattenedDataset data="{oModel>/teams}">
+     <viz.data:dimensions>
+      <viz.data:DimensionDefinition name="Name" value="{oModel>Name}">
+      </viz.data:DimensionDefinition>
+     </viz.data:dimensions>
+     <viz.data:measures>
+      <viz.data:MeasureDefinition name="Score" value="{oModel>Score}">
+      </viz.data:MeasureDefinition>
+     </viz.data:measures>
+    </viz.data:FlattenedDataset>
+   </viz:dataset>
+   <viz:feeds>
+    <vizFeeding:FeedItem uid="size" type="Measure" values="Score"></vizFeeding:FeedItem>
+    <vizFeeding:FeedItem uid="color" type="Dimension" values="Name"></vizFeeding:FeedItem>
+   </viz:feeds>
+  </viz:VizFrame>
+ </HBox>
+</Page>
+</mvc:View>
